@@ -136,6 +136,16 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 .pausebtn i { width: 5px; height: 16px; background: var(--outline); border-radius: 2px; }
 .rotate { display: none; position: absolute; inset: 0; z-index: 9; place-items: center; background: var(--sky-top); color: var(--paper); text-align: center; padding: 24px; }
 .rotate b { display: block; font-size: 24px; } .rotate span { opacity: .75; }
+.rotPhone { display: block; width: 150px; height: 150px; margin: 0 auto 18px; overflow: visible; }
+.rotPhone .ph { transform-box: view-box; transform-origin: 75px 75px; animation: rotPh 2.8s cubic-bezier(.65,0,.35,1) infinite; }
+.rotPhone .arr { transform-box: view-box; transform-origin: 75px 75px; animation: rotArr 2.8s ease-in-out infinite; }
+.rotPhone .chk { transform-box: view-box; transform-origin: 75px 75px; animation: rotChk 2.8s ease-out infinite; }
+@keyframes rotPh { 0%, 22% { transform: rotate(0deg); } 52%, 82% { transform: rotate(90deg); } 100% { transform: rotate(0deg); } }
+.rotPhone .pl { transform-box: view-box; transform-origin: 75px 75px; animation: rotPl 2.8s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes rotPl { 0%, 22% { transform: rotate(0deg); } 52%, 82% { transform: rotate(-90deg); } 100% { transform: rotate(0deg); } }
+@keyframes rotArr { 0%, 10% { opacity: 0; transform: rotate(-20deg); } 22% { opacity: 1; transform: rotate(0deg); } 52% { opacity: 1; transform: rotate(25deg); } 62%, 100% { opacity: 0; transform: rotate(25deg); } }
+@keyframes rotChk { 0%, 54% { opacity: 0; transform: scale(.4); } 62% { opacity: 1; transform: scale(1.15); } 68%, 80% { opacity: 1; transform: scale(1); } 88%, 100% { opacity: 0; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .rotPhone .ph { animation: none; transform: rotate(90deg); } .rotPhone .pl { animation: none; transform: rotate(-90deg); } .rotPhone .arr, .rotPhone .chk { animation: none; opacity: 0; } }
 @media (orientation: portrait) { .touch .rotate { display: grid; } }
 @media (max-width: 640px) and (orientation: portrait) { .home { grid-template-columns: 1fr; } }
 /* short screens (phones on their side): tighter cards */
@@ -411,7 +421,7 @@ button.rep:disabled { opacity: .5; }
     </div>
   </div>
   <button class="pausebtn" id="pauseBtn" aria-label="Pause" hidden><i></i><i></i></button>
-  <div class="rotate" id="rotate"><div><b>Turn your phone sideways</b><span>Chaox10 plays in landscape.</span></div></div>
+  <div class="rotate" id="rotate"><div><svg class="rotPhone" viewBox="0 0 150 150" aria-hidden="true"><path class="arr" d="M 118 32 A 58 58 0 0 1 133 70" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/><path class="arr" d="M 124 66 L 133 74 L 140 63" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="ph"><rect x="47" y="22" width="56" height="106" rx="11" fill="#1b1030" stroke="var(--paper)" stroke-width="5"/><rect x="54" y="33" width="42" height="80" rx="4" fill="var(--chaos)" opacity=".85"/><rect x="67" y="27" width="16" height="3" rx="1.5" fill="var(--paper)" opacity=".6"/><circle cx="75" cy="120" r="3" fill="var(--paper)" opacity=".6"/><path class="pl" d="M 66 62 L 66 84 L 86 73 Z" fill="var(--paper)"/></g><g class="chk"><circle cx="128" cy="122" r="14" fill="var(--grass)" stroke="var(--outline)" stroke-width="3"/><path d="M 121 122 L 126 127 L 135 117" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>Turn your phone sideways</b><span>Chaox10 plays in landscape.</span></div></div>
   <div class="overlay" id="between" hidden><div class="panel" id="betweenPanel"></div></div>
   <div class="overlay deal" id="dealBox" hidden><div class="panel small">
     <h2 id="dealTitle">THE AI HAS AN OFFER</h2><p id="dealText"></p><b class="dealT" id="dealT">12</b>
